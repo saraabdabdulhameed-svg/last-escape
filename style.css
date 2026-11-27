@@ -1,0 +1,133 @@
+/* ---------- Basics ---------- */
+:root {
+  --accent: #e8b04a;
+  --glow: rgba(232, 176, 74, .35);
+  --text: #ece6d8;
+  --muted: #a79f8f;
+  --card: rgba(10, 10, 16, .72);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0b0b12;
+  color: var(--text);
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.5;
+}
+h1, h2, button, .label { font-family: 'Cinzel', Georgia, serif; }
+.hidden { display: none !important; }
+
+/* ---------- Scene: each room has its own colors and wall pattern ---------- */
+.scene {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.welcome {
+  --accent: #c9a45c; --glow: rgba(201, 164, 92, .3);
+  background: radial-gradient(circle at 50% 30%, #2a2438 0%, #0b0b12 70%);
+}
+.room-0 { /* dungeon: stone bricks + candle glow */
+  --accent: #ff9f43; --glow: rgba(255, 159, 67, .4);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 140, 40, .25), transparent 55%),
+    repeating-linear-gradient(0deg, #17120f 0 38px, #0d0a08 38px 40px), #120e0b;
+}
+.room-1 { /* library: bookshelf stripes */
+  --accent: #4fd1b5; --glow: rgba(79, 209, 181, .35);
+  background:
+    radial-gradient(circle at 80% 10%, rgba(79, 209, 181, .2), transparent 50%),
+    repeating-linear-gradient(90deg, #0c1a1a 0 46px, #08100f 46px 50px), #09141a;
+}
+.room-2 { /* theater: velvet curtains */
+  --accent: #e0457b; --glow: rgba(224, 69, 123, .4);
+  background:
+    radial-gradient(circle at 50% 100%, rgba(224, 69, 123, .25), transparent 55%),
+    repeating-linear-gradient(90deg, #1b0a16 0 60px, #12060f 60px 120px), #14081a;
+}
+.win {
+  --accent: #f5d060; --glow: rgba(245, 208, 96, .45);
+  background: radial-gradient(circle at 50% 40%, #3a3016 0%, #0b0b12 70%);
+}
+
+/* ---------- Floating dust ---------- */
+.dust { position: absolute; inset: 0; pointer-events: none; }
+.dust i {
+  position: absolute; bottom: -10px; width: 4px; height: 4px;
+  border-radius: 50%; background: var(--accent); opacity: 0;
+  animation: rise 9s linear infinite;
+}
+.dust i:nth-child(1) { left: 10%; animation-delay: 0s; }
+.dust i:nth-child(2) { left: 30%; animation-delay: 2s; }
+.dust i:nth-child(3) { left: 50%; animation-delay: 4s; }
+.dust i:nth-child(4) { left: 70%; animation-delay: 1s; }
+.dust i:nth-child(5) { left: 88%; animation-delay: 5s; }
+@keyframes rise {
+  0%   { transform: translateY(0); opacity: 0; }
+  15%  { opacity: .7; }
+  100% { transform: translateY(-105vh); opacity: 0; }
+}
+
+/* ---------- Card ---------- */
+.card {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 560px;
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  padding: 28px 24px;
+  box-shadow: 0 0 40px var(--glow);
+  text-align: center;
+  animation: fadeIn .7s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.icon { font-size: 56px; animation: flicker 3s ease-in-out infinite; filter: drop-shadow(0 0 14px var(--accent)); }
+@keyframes flicker { 0%, 100% { opacity: 1; } 45% { opacity: .8; } 50% { opacity: 1; } 70% { opacity: .88; } }
+
+h1 { font-size: clamp(34px, 9vw, 54px); letter-spacing: .08em; margin: 8px 0; color: var(--accent); text-shadow: 0 0 24px var(--glow); }
+h2 { font-size: clamp(22px, 6vw, 30px); margin: 6px 0 10px; color: var(--accent); }
+p { margin: 10px 0; }
+.story { color: var(--muted); font-style: italic; }
+.puzzle {
+  background: rgba(255, 255, 255, .05);
+  border-left: 3px solid var(--accent);
+  padding: 12px 14px; margin: 18px 0;
+  text-align: left; font-size: 21px;
+}
+.puzzle b { display: block; font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: .1em; color: var(--accent); margin-bottom: 4px; }
+
+/* ---------- Buttons and input ---------- */
+button {
+  cursor: pointer; border: 1px solid var(--accent); background: transparent; color: var(--accent);
+  padding: 12px 22px; border-radius: 8px; font-size: 15px; letter-spacing: .06em; min-height: 46px; transition: .2s;
+}
+button:hover:not(:disabled) { background: var(--accent); color: #0b0b12; box-shadow: 0 0 18px var(--glow); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button.primary { background: var(--accent); color: #0b0b12; font-weight: 700; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+input {
+  width: 100%; padding: 13px 14px; border-radius: 8px; border: 1px solid #555;
+  background: rgba(0, 0, 0, .45); color: var(--text); font-size: 20px; font-family: inherit; text-align: center;
+}
+input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 12px var(--glow); }
+
+/* ---------- Messages ---------- */
+.msg { margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 18px; }
+.msg.good { background: rgba(80, 200, 120, .15); border: 1px solid #50c878; color: #9be9b3; }
+.msg.bad  { background: rgba(255, 90, 90, .12); border: 1px solid #ff6b6b; color: #ffb0b0; animation: shake .4s; }
+.msg.hint { background: rgba(255, 255, 255, .07); border: 1px dashed var(--accent); color: var(--text); }
+@keyframes shake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+
+/* ---------- Progress and timer ---------- */
+.topbar { display: flex; justify-content: space-between; font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px; }
+.bar { height: 8px; border-radius: 5px; background: rgba(255, 255, 255, .1); overflow: hidden; margin-bottom: 18px; }
+.bar div { height: 100%; width: 0; background: var(--accent); box-shadow: 0 0 10px var(--accent); transition: width .6s; }
+.bigtime { font-family: 'Cinzel', serif; font-size: 44px; color: var(--accent); margin: 10px 0; }

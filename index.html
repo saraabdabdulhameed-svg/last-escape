@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Last Escape</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- The "scene" changes its class (welcome, room-0, room-1, room-2, win) to change the look -->
+  <div id="scene" class="scene welcome">
+    <div class="dust"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- Welcome screen -->
+    <section id="welcome-screen" class="card">
+      <div class="icon">🗝️</div>
+      <h1>The Last Escape</h1>
+      <p class="story">You wake up in the dark. The door behind you has vanished, and a whisper echoes: “Solve three riddles… or stay forever.”</p>
+      <p>Three rooms. Three puzzles. One way out.</p>
+      <div class="row"><button id="start-btn" class="primary">Start Game</button></div>
+    </section>
+
+    <!-- Game screen (the same card is reused for all 3 rooms) -->
+    <section id="game-screen" class="card hidden">
+      <div class="topbar">
+        <span id="room-number">ROOM 1 OF 3</span>
+        <span>⏱ <span id="timer">00:00</span></span>
+      </div>
+      <div class="bar"><div id="progress-fill"></div></div>
+      <div id="room-icon" class="icon"></div>
+      <h2 id="room-title"></h2>
+      <p id="room-story" class="story"></p>
+      <div class="puzzle"><b>THE PUZZLE</b><span id="room-question"></span></div>
+
+      <form id="answer-form">
+        <input id="answer-input" type="text" placeholder="Type your answer…" autocomplete="off" aria-label="Your answer">
+        <div class="row">
+          <button type="submit" id="submit-btn" class="primary">Submit</button>
+          <button type="button" id="hint-btn">Hint</button>
+        </div>
+      </form>
+
+      <div id="hint-box" class="msg hint hidden"></div>
+      <div id="feedback" class="msg hidden"></div>
+      <div class="row"><button id="next-btn" class="primary hidden">Next Room →</button></div>
+    </section>
+
+    <!-- Winning screen -->
+    <section id="win-screen" class="card hidden">
+      <div class="icon">🚪✨</div>
+      <h1>You Escaped!</h1>
+      <p>Congratulations! The final door swings open and cold, fresh air rushes in. You solved every riddle.</p>
+      <p class="label">Total time</p>
+      <div id="final-time" class="bigtime">00:00</div>
+      <div class="row"><button id="play-again-btn" class="primary">Play Again</button></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
